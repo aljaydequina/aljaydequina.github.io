@@ -25,7 +25,7 @@
 
       // The ring follows real loading (images, fonts), but fills over at least MIN ms
       // and the screen never stays longer than MAX ms.
-      var MIN = 1300, MAX = 4000, start = performance.now(), loaded = 0.1, done = false;
+      var MIN = 1600, MAX = 4500, start = performance.now(), loaded = 0.1, done = false, ending = false;
       var lift = function () { if (!done) { done = true; root.classList.add("splash-done"); } };
       document.addEventListener("DOMContentLoaded", function () {
         var imgs = Array.prototype.slice.call(document.images), total = imgs.length + 1, ready = 0;
@@ -37,12 +37,32 @@
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
       });
       addEventListener("load", function () { loaded = 1; });
+
+      // The card tilts toward the mouse; until the mouse moves (and on touch screens) it sways by itself.
+      var pointer = null, rx = 0, ry = 0, card, pct;
+      addEventListener("pointermove", function (e) {
+        pointer = [e.clientX / innerWidth, e.clientY / innerHeight];
+      }, { passive: true });
+
       var frame = function (now) {
         if (done) return;
         var t = now - start, p = t >= MAX ? 1 : Math.min(loaded, t / MIN);
         root.style.setProperty("--splash", p.toFixed(3));
-        if (p >= 1) setTimeout(lift, 250);
-        else requestAnimationFrame(frame);
+        if (p >= 1 && !ending) { ending = true; setTimeout(lift, 450); }
+        card = card || document.querySelector(".splash__card");
+        pct = pct || document.querySelector(".splash__pct");
+        var toY = pointer ? (pointer[0] - 0.5) * 32 : Math.sin(t / 900) * 12;
+        var toX = pointer ? (0.5 - pointer[1]) * 26 : Math.cos(t / 1100) * 7;
+        ry += (toY - ry) * 0.08;
+        rx += (toX - rx) * 0.08;
+        if (card) {
+          card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+          card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          card.style.setProperty("--gx", (50 + ry * 2).toFixed(1) + "%");
+          card.style.setProperty("--gy", (30 - rx * 2).toFixed(1) + "%");
+        }
+        if (pct) pct.textContent = Math.round(p * 100) + "%";
+        requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
       ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (type) {
@@ -55,18 +75,24 @@
 <body>
   {% if splash %}
   <div class="splash" aria-hidden="true">
+    {%- for i in range(8) %}<i class="splash__dot" style="--i:{{ i }}"></i>{% endfor %}
     <div class="splash__inner">
-      <div class="splash__obj">
+      <div class="splash__card">
+        <span class="splash__grid"></span>
+        <span class="splash__glare"></span>
+        <span class="splash__shine"></span>
+        <span class="splash__tag">Portfolio</span>
+        <span class="splash__pct">0%</span>
         <svg class="splash__ring" viewBox="0 0 120 120">
           <circle class="splash__track" cx="60" cy="60" r="57" pathLength="1"/>
           <circle class="splash__bar" cx="60" cy="60" r="57" pathLength="1"/>
         </svg>
         <span class="splash__mark">
-          {%- for ch in profile.initials %}<span style="--d:{{ 100 + loop.index0 * 110 }}ms">{{ ch }}</span>{% endfor -%}
+          {%- for ch in profile.initials %}<span style="--d:{{ 250 + loop.index0 * 110 }}ms">{{ ch }}</span>{% endfor -%}
         </span>
+        <span class="splash__name">{{ profile.name }}<small>{{ profile.role }}</small></span>
       </div>
     </div>
-    <p class="splash__name">{{ profile.name }}</p>
   </div>
   {% endif %}
   <a class="skip" href="#main">Skip to content</a>
