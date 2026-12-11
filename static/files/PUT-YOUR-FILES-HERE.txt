@@ -1,0 +1,5 @@
+Put your resume, documents, certificates, photo, and project screenshots in this folder,
+then write each file name in content.py (for example: RESUME["file"] = "resume.pdf").
+
+Everything here is public once the site is online. Before adding a file, blur or remove
+ID numbers, home addresses, signatures, and other private details.

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{% block title %}Achievements — {{ profile.name }}{% endblock %}
+
+{% block main %}
+<article class="page container">
+  {{ m.page_head("Certificates", "Achievements", note) }}
+
+  {% if groups %}
+  <p class="small muted rise count" style="--d:260ms">{{ count }} certificates · {{ groups | length }} areas</p>
+  {% for group, items in groups %}
+  <section class="cert-group reveal">
+    <h2 class="sub">{{ group }}</h2>
+    <div class="grid" data-stagger>
+      {% for a in items %}
+      {%- set img = file_url(a.image) %}
+      <article class="tile cert">
+        {% if img %}
+          <a class="tile__img" href="{{ img }}" target="_blank" rel="noopener"><img src="{{ img }}" alt="{{ a.title }} certificate" loading="lazy"></a>
+        {% endif %}
+        <div class="cert__top">
+          <span class="cert__by">{{ a.by }}</span>
+          <span class="small muted">{{ a.date }}</span>
+        </div>
+        <h3 class="tile__title">{{ a.title }}</h3>
+        {% if a.kind %}<p class="small muted">{{ a.kind }}{% if a.includes %} · {{ a.includes | length }} courses{% endif %}</p>{% endif %}
+        {% if a.includes %}
+        <ul class="cert__includes small muted">{% for c in a.includes %}<li>{{ c }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if a.note %}<p class="small muted">{{ a.note }}</p>{% endif %}
+        {% if a.verify %}<a class="link cert__verify" href="{{ a.verify }}" target="_blank" rel="noopener">Verify ↗</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  {% else %}
+    <div class="empty reveal"><p>Achievements and certificates will be posted here soon.</p></div>
+  {% endif %}
+</article>
+{% endblock %}

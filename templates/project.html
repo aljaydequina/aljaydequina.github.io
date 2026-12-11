@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{% block title %}{{ p.title }} — {{ profile.name }}{% endblock %}
+
+{% block main %}
+<article class="project container">
+  <a class="back" href="{{ url_for('index') }}#projects">← All projects</a>
+
+  <header class="project__head">
+    <p class="small muted rise" style="--d:0ms">Project {{ "%02d" % number }}</p>
+    <h1 class="rise" style="--d:80ms">{{ p.title }}</h1>
+    <p class="hero__tagline rise" style="--d:160ms">{{ p.summary }}</p>
+  </header>
+
+  <dl class="project__meta rise" style="--d:240ms">
+    <div><dt>Year</dt><dd>{{ p.year }}</dd></div>
+    {% if p.role %}<div><dt>Role</dt><dd>{{ p.role }}</dd></div>{% endif %}
+    <div><dt>Stack</dt><dd><ul class="chips chips--sm">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+    {% if p.links %}
+    <div><dt>Links</dt><dd class="project__links">{% for l in p.links %}{{ m.link(l, "link") }}{% endfor %}</dd></div>
+    {% endif %}
+  </dl>
+
+  {% if file_url(p.image) %}{{ m.cover(p, number) }}{% endif %}
+
+  <div class="project__body reveal">
+    <h2>Overview</h2>
+    {% for para in p.overview %}<p class="prose">{{ para }}</p>{% endfor %}
+
+    {% if p.highlights %}
+    <h2>Highlights</h2>
+    <ul class="highlights" data-stagger>{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if p.gallery %}
+    <h2>Gallery</h2>
+    <div class="gallery">
+      {% for g in p.gallery %}{% set u = file_url(g) %}{% if u %}
+      <a href="{{ u }}" target="_blank" rel="noopener"><img src="{{ u }}" alt="{{ p.title }} screenshot {{ loop.index }}" loading="lazy"></a>
+      {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if next_project %}
+  <a class="next" href="{{ url_for('project', slug=next_project.slug) }}">
+    <span class="small muted">Next project</span>
+    <span class="next__title">{{ next_project.title }} →</span>
+  </a>
+  {% endif %}
+</article>
+{% endblock %}

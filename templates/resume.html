@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{% block title %}Resume & CV — {{ profile.name }}{% endblock %}
+
+{% block main %}
+<article class="page container">
+  <div class="no-print">
+    {% if printed %}
+      {{ m.page_head("Private — this computer only", "Printed CV", "Includes your phone number and references. Not part of the website.") }}
+    {% else %}
+      {{ m.page_head("Documents", "Resume & CV", "View online or save a copy as PDF.") }}
+    {% endif %}
+  </div>
+
+  {% if cv.show %}
+  <div class="cv-actions no-print rise" style="--d:260ms">
+    <button class="btn btn--primary" type="button" data-print>Download PDF</button>
+    <span class="small muted">In the print window, choose <strong>Save as PDF</strong>.</span>
+  </div>
+
+  <section class="cv reveal" aria-label="Curriculum vitae">
+    <header class="cv__head">
+      {%- set photo = file_url(profile.photo) %}
+      {% if photo %}<img class="cv__photo" src="{{ photo }}" alt="Photo of {{ profile.name }}">{% endif %}
+      <h2 class="cv__name">{{ profile.name }}</h2>
+      <p class="cv__role">{{ profile.role }} · {{ profile.location }}</p>
+      <p class="cv__contact">
+        {% if phone %}<span>{{ phone }}</span><span>·</span>{% endif %}
+        <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        {% if github_url %}<span>·</span><a href="{{ github_url }}">{{ github_url | replace("https://", "") }}</a>{% endif %}
+        {# full address, so it's readable on paper #}
+        {% for l in contact.links if not l.url.startswith("[") %}<span>·</span><a href="{{ l.url }}">{{ l.url | replace("https://", "") | replace("www.", "") }}</a>{% endfor %}
+      </p>
+    </header>
+
+    {% if cv.objective %}
+    <section class="cv__sec">
+      <h3>Objective</h3>
+      <p>{{ cv.objective }}</p>
+    </section>
+    {% endif %}
+
+    {% if background.education %}
+    <section class="cv__sec">
+      <h3>Education</h3>
+      {% for e in background.education %}
+      <div class="cv__row">
+        <div><strong>{{ e.title }}</strong> — {{ e.where }}{% if e.note %}<span class="muted"> · {{ e.note }}</span>{% endif %}</div>
+        <span class="cv__when">{{ e.when }}</span>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if background.experience %}
+    <section class="cv__sec">
+      <h3>Experience</h3>
+      {% for e in background.experience %}
+      <div class="cv__row">
+        <div><strong>{{ e.title }}</strong> — {{ e.where }}{% if e.note %}<div class="muted">{{ e.note }}</div>{% endif %}</div>
+        <span class="cv__when">{{ e.when }}</span>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="cv__sec">
+      <h3>Skills</h3>
+      <dl class="cv__skills">
+        {% for group, items in skills.items() %}
+        <div><dt>{{ group }}</dt><dd>{{ items | join(", ") }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    {% if projects %}
+    <section class="cv__sec">
+      <h3>Academic Projects</h3>
+      {% for p in projects %}
+      <div class="cv__item">
+        <div class="cv__row">
+          <div><strong>{{ p.title }}</strong>{% if p.role %}<span class="muted"> · {{ p.role }}</span>{% endif %}</div>
+          <span class="cv__when">{{ p.year }}</span>
+        </div>
+        <p>{{ p.summary }} <span class="muted">({{ p.tags | join(", ") }})</span></p>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if certificates %}
+    <section class="cv__sec">
+      <h3>Certificates <span class="cv__sub">(Coursera)</span></h3>
+      <ul class="cv__list">
+        {% for c in certificates %}
+        <li>
+          <span><strong>{{ c.title }}</strong> — {{ c.by }}{% if c.kind == "Specialization" %} <span class="muted">(Specialization, {{ c.includes | length }} courses)</span>{% endif %}</span>
+          <span class="cv__when">{{ c.date }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if references %}
+    <section class="cv__sec">
+      <h3>References</h3>
+      <div class="cv__refs">
+        {% for r in references %}
+        <div>
+          <strong>{{ r.name }}</strong>
+          <div>{{ r.position }}{% if r.org %}, {{ r.org }}{% endif %}</div>
+          {% if r.contact %}<div class="muted">{{ r.contact }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% elif cv.references %}
+    <section class="cv__sec">
+      <h3>References</h3>
+      <p>{{ cv.references }}</p>
+    </section>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if files %}
+  <div class="stack no-print" style="margin-top: 40px">
+    {% for f in files %}
+    <section class="docview reveal">
+      <div class="docview__bar">
+        <span class="filecard__icon" aria-hidden="true">{{ "PDF" if f.is_pdf else "IMG" }}</span>
+        <div class="filecard__text">
+          <h2 class="filecard__title">{{ f.label }}</h2>
+          {% if f.updated %}<p class="small muted">Updated {{ f.updated }}</p>{% endif %}
+        </div>
+        <div class="filecard__actions">
+          <a class="btn btn--sm" href="{{ f.url }}" target="_blank" rel="noopener">Open ↗</a>
+          <a class="btn btn--sm btn--primary" href="{{ f.url }}" download>Download</a>
+        </div>
+      </div>
+      {% if f.is_pdf %}
+        <object class="docview__frame" data="{{ f.url }}#view=FitH" type="application/pdf" aria-label="{{ f.label }} preview">
+          <p class="docview__fallback muted">This browser can't show the PDF here. <a class="link" href="{{ f.url }}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        </object>
+      {% else %}
+        <img class="docview__img" src="{{ f.url }}" alt="{{ f.label }}">
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if not cv.show and not files %}
+    {{ m.empty("My resume and CV will be posted here soon.") }}
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+dist/
+# private details and the printed CV that contains them
+private.py
+*(printed).pdf
+*(printed).docx
+# the printed CV, renamed for sending (has phone and reference contact)
+*_CV*.pdf
+# renamed copies that were sent (phone, reference contact, signature)
+* - Application Letter*.pdf
+* - Resume.pdf
+# handwritten signature, only for the application letter
+signature*.png
+# resumes, letters and photos kept beside the code; the site only uses static/files/
+/*.pdf
+/*.docx
+/*.jpg
+/*.png

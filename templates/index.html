@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{% block main %}
+{# Section numbers count only the sections that are shown. #}
+{% set n = namespace(i=0) %}
+{# ------------------------------------------------------------------ Hero #}
+<section class="hero container">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__text">
+    {% if profile.status %}<p class="status rise" style="--d:0ms"><span class="status__dot"></span>{{ profile.status }}</p>{% endif %}
+    <h1 aria-label="{{ profile.name }}">
+      {%- for w in profile.name.split() -%}
+      <span class="word" aria-hidden="true"><span style="--d:{{ 120 + loop.index0 * 90 }}ms">{{ w }}</span></span>{{ " " if not loop.last }}
+      {%- endfor -%}
+    </h1>
+    <p class="hero__role rise" style="--d:520ms">{{ profile.role }} · {{ profile.location }}</p>
+    {% if profile.tagline %}<p class="hero__tagline rise" style="--d:600ms">{{ profile.tagline }}</p>{% endif %}
+    <div class="actions rise" style="--d:680ms">
+      <a class="btn btn--primary" href="#projects">See projects</a>
+      {% if has.resume %}<a class="btn" href="{{ url_for('resume') }}">Resume & CV</a>{% endif %}
+      <a class="btn" href="#contact">Contact me</a>
+      {% if github_url %}<a class="btn btn--ghost" href="{{ github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+    </div>
+  </div>
+  {%- set photo = file_url(profile.photo) %}
+  <div class="avatar rise" style="--d:300ms">
+    <span class="avatar__ring" aria-hidden="true"></span>
+    {% if photo %}<img src="{{ photo }}" alt="Photo of {{ profile.name }}">{% else %}<span>{{ profile.initials }}</span>{% endif %}
+  </div>
+</section>
+
+{# ----------------------------------------------------------------- About #}
+<section class="section container" id="about">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, "About") }}
+  <div class="sec-body reveal">
+    {% for para in profile.about %}<p class="prose">{{ para }}</p>{% endfor %}
+
+    <dl class="facts" data-stagger>
+      <div><dt>Based in</dt><dd>{{ profile.location }}</dd></div>
+      <div><dt>Currently</dt><dd>{{ profile.role }}</dd></div>
+      {% if profile.status %}<div><dt>Status</dt><dd>{{ profile.status }}</dd></div>{% endif %}
+    </dl>
+
+    <h3 class="sub">Skills</h3>
+    <div class="skills">
+      {% for group, items in skills.items() %}
+      <div class="skills__group">
+        <span class="skills__name">{{ group }}</span>
+        <ul class="chips" data-stagger>{% for s in items %}<li>{{ s }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ Background #}
+{% if background %}
+<section class="section container" id="background">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, "Background") }}
+  <div class="sec-body reveal">
+    {% if background.education %}
+    <h3 class="sub">Education</h3>
+    {{ m.timeline(background.education) }}
+    {% endif %}
+    {% if background.experience %}
+    <h3 class="sub">Experience</h3>
+    {{ m.timeline(background.experience) }}
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{# ------------------------------------------------- Links to the separate pages #}
+{% if nav_pages.resume or nav_pages.requirements or nav_pages.achievements %}
+<section class="section container" id="documents">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, "Documents") }}
+  <div class="sec-body reveal">
+    <div class="doclinks" data-stagger>
+      {% if nav_pages.resume %}
+      <a class="doclink" href="{{ url_for('resume') }}">
+        <span class="doclink__title">Resume & CV</span>
+        <span class="small muted">View or download</span>
+        <span class="doclink__arrow" aria-hidden="true">→</span>
+      </a>
+      {% endif %}
+      {% if nav_pages.requirements %}
+      <a class="doclink" href="{{ url_for('requirements') }}">
+        <span class="doclink__title">Requirements</span>
+        <span class="small muted">Supporting documents</span>
+        <span class="doclink__arrow" aria-hidden="true">→</span>
+      </a>
+      {% endif %}
+      {% if nav_pages.achievements %}
+      <a class="doclink" href="{{ url_for('achievements') }}">
+        <span class="doclink__title">Achievements</span>
+        <span class="small muted">Awards and certificates</span>
+        <span class="doclink__arrow" aria-hidden="true">→</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# -------------------------------------------------------------- Projects #}
+<section class="section container" id="projects">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, projects_title) }}
+  <div class="sec-body reveal">
+    <div class="grid" data-stagger>
+      {% for p in projects %}
+      <a class="card" href="{{ url_for('project', slug=p.slug) }}">
+        {{ m.cover(p, loop.index) }}
+        <div class="card__body">
+          <p class="small muted">{{ p.year }}{% if p.role %} · {{ p.role }}{% endif %}</p>
+          <h3{% if not file_url(p.image) %} class="sr-only"{% endif %}>{{ p.title }}</h3>
+          <p class="muted">{{ p.summary }}</p>
+          <ul class="chips chips--sm">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- GitHub #}
+<section class="section container" id="github">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, "GitHub") }}
+  <div class="sec-body reveal">
+    {% if gh %}
+      <div class="ghcard">
+        <div class="ghcard__who">
+          {% if gh.user.avatar %}<img src="{{ gh.user.avatar }}" alt="GitHub avatar of {{ gh.user.login }}" width="56" height="56">{% endif %}
+          <div>
+            <p class="ghcard__name">{{ gh.user.name }}</p>
+            <p class="small muted">@{{ gh.user.login }}</p>
+          </div>
+          <a class="btn btn--sm" href="{{ gh.user.url }}" target="_blank" rel="noopener">View profile ↗</a>
+        </div>
+        {% if gh.user.bio %}<p class="muted">{{ gh.user.bio }}</p>{% endif %}
+        <dl class="stats">
+          <div><dt>Public repositories</dt><dd data-count="{{ gh.user.public_repos }}">{{ gh.user.public_repos }}</dd></div>
+          <div><dt>Languages used</dt><dd data-count="{{ gh.languages | length }}">{{ gh.languages | length }}</dd></div>
+        </dl>
+        {% if gh.languages %}
+        <div class="langbar" role="img" aria-label="Languages by repo count: {% for l in gh.languages %}{{ l.name }} {{ l.pct }}%{{ ', ' if not loop.last }}{% endfor %}">
+          {% for l in gh.languages %}<span style="flex:{{ l.count }};background:{{ l.color }}"></span>{% endfor %}
+        </div>
+        <ul class="langs">
+          {% for l in gh.languages %}<li><i style="background:{{ l.color }}"></i>{{ l.name }} <span class="muted">{{ l.pct }}%</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      {% if gh.repos %}
+      <h3 class="sub">Recent repositories</h3>
+      <div class="grid" data-stagger>
+        {% for r in gh.repos %}
+        <a class="repo" href="{{ r.url }}" target="_blank" rel="noopener">
+          <h4>{{ r.name }}</h4>
+          <p class="small muted">{{ r.description or "No description yet." }}</p>
+          <p class="repo__meta small muted">
+            {% if r.language %}<span><i style="background:{{ r.color }}"></i>{{ r.language }}</span>{% endif %}
+            <span>★ {{ r.stars }}</span>
+            <span>Updated {{ r.updated }}</span>
+          </p>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% elif github_url %}
+      <div class="empty">
+        <p>GitHub couldn't be reached just now.</p>
+        <a class="btn btn--sm" href="{{ github_url }}" target="_blank" rel="noopener">View profile ↗</a>
+      </div>
+    {% else %}
+      <div class="empty">
+        <p>Your GitHub profile and latest repositories will appear here.</p>
+        <p class="small muted">Set <code>GITHUB["username"]</code> in <code>content.py</code>.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{# --------------------------------------------------------------- Contact #}
+<section class="section container" id="contact">
+  {% set n.i = n.i + 1 %}{{ m.label(n.i, "Contact") }}
+  <div class="sec-body reveal">
+    <p class="prose">For internships, projects, or questions, email is the best way to reach me.</p>
+    <div class="mail">
+      <a class="mail__link" href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+      <button class="btn btn--sm" type="button" data-copy="{{ contact.email }}">Copy</button>
+    </div>
+    <ul class="socials">
+      {% if github_url %}<li><a class="link" href="{{ github_url }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
+      {% for l in contact.links %}<li>{{ m.link(l, "link") }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

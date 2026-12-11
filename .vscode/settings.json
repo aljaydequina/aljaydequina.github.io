@@ -1,0 +1,5 @@
+{
+  // "Go Live" (Live Server) opens the exported site in dist/.
+  // Run  .venv\Scripts\python.exe build.py  after editing content.py to refresh it.
+  "liveServer.settings.root": "/dist"
+}

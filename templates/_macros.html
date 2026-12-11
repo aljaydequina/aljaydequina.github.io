@@ -1,0 +1,63 @@
+{# A link that renders as plain text while its URL is still a [placeholder]. #}
+{% macro link(l, cls="") -%}
+  {%- if l.url.startswith("[") -%}
+    <span class="{{ cls }} is-placeholder" title="Add this link in content.py">{{ l.label }}</span>
+  {%- else -%}
+    <a class="{{ cls }}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
+  {%- endif -%}
+{%- endmacro %}
+
+{# Left-column section label. #}
+{% macro label(num, title) -%}
+  <div class="sec-label">
+    <span class="sec-label__num">{{ "%02d" % num }}</span>
+    <h2>{{ title }}</h2>
+  </div>
+{%- endmacro %}
+
+{# Project cover: the screenshot if one is set, otherwise a quiet placeholder. #}
+{% macro cover(p, number) -%}
+  {%- set img = file_url(p.image) -%}
+  <div class="cover cover--v{{ number % 4 }}">
+    {%- if img -%}
+      <img src="{{ img }}" alt="{{ p.title }} screenshot" loading="lazy">
+    {%- else -%}
+      <span class="cover__blob cover__blob--a" aria-hidden="true"></span>
+      <span class="cover__blob cover__blob--b" aria-hidden="true"></span>
+      <span class="cover__title" aria-hidden="true">{{ p.title }}</span>
+      <span class="cover__num" aria-hidden="true">{{ "%02d" % number }}</span>
+    {%- endif -%}
+  </div>
+{%- endmacro %}
+
+{# Header for the separate pages (Resume, Requirements, Achievements). #}
+{% macro page_head(eyebrow, title, intro) -%}
+  <a class="back rise" style="--d:0ms" href="{{ url_for('index') }}">← Home</a>
+  <header class="page__head">
+    <p class="small muted rise" style="--d:60ms">{{ eyebrow }}</p>
+    <h1 class="rise" style="--d:120ms">{{ title }}</h1>
+    {% if intro %}<p class="page__intro muted rise" style="--d:200ms">{{ intro }}</p>{% endif %}
+  </header>
+{%- endmacro %}
+
+{% macro empty(text) -%}
+  <div class="empty reveal">
+    <p>{{ text }}</p>
+    <a class="link" href="{{ url_for('index') }}#contact">Contact me for a copy →</a>
+  </div>
+{%- endmacro %}
+
+{% macro timeline(items) -%}
+  <ul class="rows" data-stagger>
+    {%- for t in items %}
+    <li class="row">
+      <span class="row__when">{{ t.when }}</span>
+      <div>
+        <h4>{{ t.title }}</h4>
+        <p class="muted">{{ t.where }}</p>
+        {% if t.note %}<p class="small muted">{{ t.note }}</p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+{%- endmacro %}

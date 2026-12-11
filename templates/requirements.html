@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{% block title %}Requirements — {{ profile.name }}{% endblock %}
+
+{% block main %}
+<article class="page container">
+  {{ m.page_head("Documents", "Requirements", "Supporting documents for my OJT / internship application.") }}
+
+  {% if items %}
+  <div class="reveal">
+    <ul class="list" data-stagger>
+      {% for d in items %}
+      {%- set url = file_url(d.file) %}
+      <li class="list__item">
+        <div class="list__main">
+          <span class="filecard__icon" aria-hidden="true">{{ d.type[:4] | upper }}</span>
+          <div>
+            <p class="list__title">{{ d.title }}</p>
+            <p class="small muted">{{ d.type }} · {{ d.date }}{% if d.note %} · {{ d.note }}{% endif %}</p>
+          </div>
+        </div>
+        <div class="list__actions">
+          {% if url %}
+            <a class="btn btn--sm" href="{{ url }}" target="_blank" rel="noopener">View</a>
+            <a class="btn btn--sm btn--primary" href="{{ url }}" download>Download</a>
+          {% else %}
+            <span class="is-placeholder">Available on request</span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+    {{ m.empty("My requirements will be posted here soon.") }}
+  {% endif %}
+</article>
+{% endblock %}
