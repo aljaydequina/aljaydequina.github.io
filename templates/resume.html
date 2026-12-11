@@ -22,7 +22,7 @@
   <section class="cv reveal" aria-label="Curriculum vitae">
     <header class="cv__head">
       {%- set photo = file_url(profile.photo) %}
-      {% if photo %}<img class="cv__photo" src="{{ photo }}" alt="Photo of {{ profile.name }}">{% endif %}
+      {% if photo %}{{ m.photo(photo, "cv__photo") }}{% endif %}
       <h2 class="cv__name">{{ profile.name }}</h2>
       <p class="cv__role">{{ profile.role }} · {{ profile.location }}</p>
       <p class="cv__contact">

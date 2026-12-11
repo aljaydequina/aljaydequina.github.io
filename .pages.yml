@@ -39,6 +39,28 @@ content:
         description: "One line under your name. Leave empty to hide it."
       - name: photo
         type: image
+        description: "A square photo fits best. Use Photo position and Photo zoom below to frame it."
+      - name: photo_position
+        label: Photo position
+        type: select
+        description: "Which part of the photo stays in view in the circle and on the CV."
+        default: center
+        options:
+          values:
+            - { value: center, label: Center }
+            - { value: top, label: Top }
+            - { value: bottom, label: Bottom }
+            - { value: left, label: Left }
+            - { value: right, label: Right }
+            - { value: top left, label: Top left }
+            - { value: top right, label: Top right }
+            - { value: bottom left, label: Bottom left }
+            - { value: bottom right, label: Bottom right }
+      - name: photo_zoom
+        label: Photo zoom (%)
+        type: number
+        default: 100
+        description: "100 shows the whole photo. 150 is 1.5 times closer, toward Photo position. 100 to 300."
       - name: about
         label: About me
         type: text

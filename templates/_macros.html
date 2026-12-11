@@ -7,6 +7,13 @@
   {%- endif -%}
 {%- endmacro %}
 
+{# Profile photo in a frame that crops it; Photo position and Zoom (admin) move it inside. #}
+{% macro photo(src, cls) -%}
+  {%- set pos = profile.photo_position or "center" -%}
+  {%- set zoom = [[(profile.photo_zoom or 100)|int(100), 100]|max, 300]|min -%}
+  <div class="{{ cls }} photo-frame"><img src="{{ src }}" alt="Photo of {{ profile.name }}" style="object-position: {{ pos }}; transform-origin: {{ pos }}; transform: scale({{ zoom / 100 }})"></div>
+{%- endmacro %}
+
 {# Left-column section label. #}
 {% macro label(num, title) -%}
   <div class="sec-label">
