@@ -307,7 +307,7 @@ content:
       - name: splash
         label: Play the intro on the homepage
         type: boolean
-        description: "Your initials (Profile, Initials) in a ring that fills while the page loads, then the screen lifts away. Plays once per visit. Any click, key or scroll skips it."
+        description: "Your initials (Profile, Initials) in a ring that fills while the page loads, then the screen lifts away. Plays every time the homepage is opened or refreshed, but not when coming from another page of the site. Any click, key or scroll skips it."
       - name: github
         label: GitHub
         type: object
