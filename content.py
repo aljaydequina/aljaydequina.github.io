@@ -33,4 +33,5 @@ _site = _load("site")
 PROJECTS_TITLE = _site["projects_title"]
 ACHIEVEMENTS_NOTE = _site["achievements_note"]
 SHOW_EMPTY_PAGES = _site["show_empty_pages"]
+SPLASH = _site.get("splash", True)      # initials screen before the homepage
 GITHUB = _site["github"]

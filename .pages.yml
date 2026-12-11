@@ -304,6 +304,10 @@ content:
         label: Show empty pages in the menu
         type: boolean
         description: "On: Requirements and Achievements stay in the menu even with nothing in them."
+      - name: splash
+        label: Play the intro on the homepage
+        type: boolean
+        description: "Your initials (Profile, Initials) in a ring that fills while the page loads, then the screen lifts away. Plays once per visit. Any click, key or scroll skips it."
       - name: github
         label: GitHub
         type: object

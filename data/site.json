@@ -2,6 +2,7 @@
   "projects_title": "Academic Projects",
   "achievements_note": "Online course certificates completed through Coursera. Each one can be verified.",
   "show_empty_pages": true,
+  "splash": true,
   "github": {
     "username": "aljaydequina",
     "pinned": [],

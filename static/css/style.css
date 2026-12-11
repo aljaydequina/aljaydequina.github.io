@@ -489,6 +489,47 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
 
 .no-js .reveal, .no-js .reveal [data-stagger] > * { opacity: 1; transform: none; }
 
+/* Homepage splash and loading screen, in 3D: thick initials float in front of a ring that
+   fills as the page loads; at the end they fly toward you and the screen lifts away.
+   base.html adds .has-splash, sets --splash (0 to 1), then adds .splash-done. */
+.splash { display: none; }
+.has-splash .splash {
+  display: grid; place-content: center; justify-items: center; gap: 28px;
+  position: fixed; inset: 0; z-index: 200; background: var(--accent-soft); perspective: 900px;
+}
+.splash__inner { transform-style: preserve-3d; }
+.splash__obj {
+  position: relative; display: grid; place-items: center; width: clamp(150px, 30vw, 210px); aspect-ratio: 1;
+  transform-style: preserve-3d; animation: splash-sway 3.2s ease-in-out infinite alternate;
+}
+.splash__ring { position: absolute; inset: 0; transform: translateZ(-40px) rotate(-90deg); fill: none; stroke-width: 1.5; }
+.splash__track {
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent); stroke-dasharray: 0.004 0.012;
+  transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite;
+}
+.splash__bar { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--splash, 0)); }
+.splash__mark {
+  --side: color-mix(in srgb, var(--accent) 55%, #000);
+  display: flex; transform: translateZ(40px); transform-style: preserve-3d;
+  font-size: clamp(3rem, 9vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--accent);
+  /* stacked shadows give the letters a thick, extruded side */
+  text-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side),
+               5px 5px 0 var(--side), 6px 6px 0 var(--side), 8px 12px 18px rgba(0, 0, 0, 0.35);
+}
+.splash__mark > span { display: inline-block; transform-origin: 50% 100%; animation: splash-flip 0.9s var(--ease) both; animation-delay: var(--d); }
+.splash__name { font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); animation: rise 0.8s var(--ease) 0.35s both; }
+.splash-done .splash { animation: splash-lift 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.15s forwards; pointer-events: none; }
+.splash-done .splash__inner { animation: splash-zoom 0.6s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+.splash-done .splash__name { animation: splash-out 0.45s var(--ease) forwards; }
+/* The hero's own entrance waits until the screen starts lifting. */
+.has-splash:not(.splash-done) .hero .rise,
+.has-splash:not(.splash-done) .hero h1 .word > span { animation-play-state: paused; }
+@keyframes splash-sway { from { transform: rotateY(-24deg) rotateX(12deg); } to { transform: rotateY(24deg) rotateX(-8deg); } }
+@keyframes splash-flip { from { opacity: 0; transform: rotateX(-100deg); } }
+@keyframes splash-zoom { to { opacity: 0; transform: translateZ(320px); } }
+@keyframes splash-lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes splash-out { to { opacity: 0; transform: translateY(-28px); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }

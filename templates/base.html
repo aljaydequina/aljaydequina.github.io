@@ -11,8 +11,64 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <script>document.documentElement.classList.remove("no-js");</script>
+  {% if splash %}
+  <script>
+    // Homepage splash and loading screen: once per visit, never with reduced motion;
+    // any click, key or scroll skips it.
+    (function () {
+      var root = document.documentElement;
+      try {
+        if (sessionStorage.getItem("splashSeen") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        sessionStorage.setItem("splashSeen", "1");
+      } catch (e) { return; }
+      root.classList.add("has-splash");
+
+      // The ring follows real loading (images, fonts), but fills over at least MIN ms
+      // and the screen never stays longer than MAX ms.
+      var MIN = 1300, MAX = 4000, start = performance.now(), loaded = 0.1, done = false;
+      var lift = function () { if (!done) { done = true; root.classList.add("splash-done"); } };
+      document.addEventListener("DOMContentLoaded", function () {
+        var imgs = Array.prototype.slice.call(document.images), total = imgs.length + 1, ready = 0;
+        var tick = function () { ready++; loaded = Math.max(loaded, ready / total); };
+        imgs.forEach(function (img) {
+          if (img.complete) tick();
+          else { img.addEventListener("load", tick); img.addEventListener("error", tick); }
+        });
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
+      });
+      addEventListener("load", function () { loaded = 1; });
+      var frame = function (now) {
+        if (done) return;
+        var t = now - start, p = t >= MAX ? 1 : Math.min(loaded, t / MIN);
+        root.style.setProperty("--splash", p.toFixed(3));
+        if (p >= 1) setTimeout(lift, 250);
+        else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (type) {
+        addEventListener(type, lift, { once: true, passive: true });
+      });
+    })();
+  </script>
+  {% endif %}
 </head>
 <body>
+  {% if splash %}
+  <div class="splash" aria-hidden="true">
+    <div class="splash__inner">
+      <div class="splash__obj">
+        <svg class="splash__ring" viewBox="0 0 120 120">
+          <circle class="splash__track" cx="60" cy="60" r="57" pathLength="1"/>
+          <circle class="splash__bar" cx="60" cy="60" r="57" pathLength="1"/>
+        </svg>
+        <span class="splash__mark">
+          {%- for ch in profile.initials %}<span style="--d:{{ 100 + loop.index0 * 110 }}ms">{{ ch }}</span>{% endfor -%}
+        </span>
+      </div>
+    </div>
+    <p class="splash__name">{{ profile.name }}</p>
+  </div>
+  {% endif %}
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 

@@ -74,6 +74,7 @@ def index():
         projects=content.PROJECTS,
         gh=github.fetch(GH_USER, content.GITHUB["pinned"], content.GITHUB["limit"]),
         gh_user=GH_USER,
+        splash=content.SPLASH and bool(content.PROFILE.get("initials")),
     )
 
 
