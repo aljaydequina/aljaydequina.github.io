@@ -495,6 +495,7 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
    sets --splash (0 to 1) and the card's tilt (--rx, --ry, --gx, --gy), then adds .splash-done. */
 .splash { display: none; }
 .has-splash .splash {
+  --h: min(70vh, 540px, 110vw);   /* card height; everything on the card scales with it */
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; overflow: hidden;
   background: var(--accent-soft); perspective: 1000px;
 }
@@ -517,7 +518,7 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
 .splash__inner { transform-style: preserve-3d; animation: splash-in 1s var(--ease) both; }
 .splash__card {
   position: relative; transform-style: preserve-3d;
-  width: clamp(220px, 62vw, 280px); aspect-ratio: 4 / 5; border-radius: 24px;
+  height: var(--h); aspect-ratio: 4 / 5; border-radius: calc(var(--h) * 0.07);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), var(--surface) 65%);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -527,23 +528,25 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
 .splash__grid, .splash__glare, .splash__shine { inset: 0; border-radius: inherit; pointer-events: none; }
 .splash__grid {
   transform: translateZ(6px);
-  background: radial-gradient(color-mix(in srgb, var(--accent) 40%, transparent) 1px, transparent 1.6px) 0 0 / 16px 16px;
+  background: radial-gradient(color-mix(in srgb, var(--accent) 40%, transparent) 1px, transparent 1.6px) 0 0 / calc(var(--h) * 0.045) calc(var(--h) * 0.045);
   -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 15%, transparent 70%);
           mask-image: radial-gradient(circle at 50% 40%, #000 15%, transparent 70%);
 }
-/* Light reflection that follows the tilt, and one shine sweeping across. */
+/* Light reflection that follows the tilt, and a shine that sweeps across every few seconds. */
 .splash__glare { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.16), transparent 50%); }
 .splash__shine { overflow: hidden; }
 .splash__shine::before {
   content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%; transform: skewX(-18deg);
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-  animation: splash-shine 1.4s var(--ease) 0.8s both;
+  animation: splash-shine 3s ease-in-out 0.6s infinite;
 }
-.splash__tag, .splash__pct { top: 18px; transform: translateZ(26px); font-size: 0.68rem; text-transform: uppercase; }
-.splash__tag { left: 20px; letter-spacing: 0.22em; color: var(--accent); }
-.splash__pct { right: 20px; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.splash__tag, .splash__pct {
+  top: calc(var(--h) * 0.055); transform: translateZ(34px); font-size: calc(var(--h) * 0.026); text-transform: uppercase;
+}
+.splash__tag { left: calc(var(--h) * 0.065); letter-spacing: 0.22em; color: var(--accent); }
+.splash__pct { right: calc(var(--h) * 0.065); letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .splash__ring, .splash__mark { left: 16%; top: 17%; width: 68%; aspect-ratio: 1; }
-.splash__ring { transform: translateZ(22px) rotate(-90deg); fill: none; stroke-width: 1.5; }
+.splash__ring { transform: translateZ(30px) rotate(-90deg); fill: none; stroke-width: 1.1; }
 .splash__track {
   stroke: color-mix(in srgb, var(--accent) 35%, transparent); stroke-dasharray: 0.004 0.012;
   transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite;
@@ -551,19 +554,18 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
 .splash__bar { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--splash, 0)); }
 .splash__mark {
   --side: color-mix(in srgb, var(--accent) 55%, #000);
-  display: flex; align-items: center; justify-content: center; transform: translateZ(60px); transform-style: preserve-3d;
-  font-size: clamp(2.8rem, 9vw, 3.8rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--accent);
+  display: flex; align-items: center; justify-content: center; transform: translateZ(80px); transform-style: preserve-3d;
+  font-size: calc(var(--h) * 0.2); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--accent);
   /* stacked shadows give the letters a thick, extruded side */
   text-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side),
-               5px 5px 0 var(--side), 6px 6px 0 var(--side), 8px 12px 18px rgba(0, 0, 0, 0.35);
+               5px 5px 0 var(--side), 6px 6px 0 var(--side), 7px 7px 0 var(--side), 10px 14px 22px rgba(0, 0, 0, 0.35);
 }
 .splash__mark > span { display: inline-block; transform-origin: 50% 100%; animation: splash-flip 0.9s var(--ease) both; animation-delay: var(--d); }
 .splash__name {
-  left: 0; right: 0; bottom: 22px; display: grid; gap: 5px; text-align: center; transform: translateZ(34px);
-  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
+  left: 0; right: 0; bottom: calc(var(--h) * 0.07); text-align: center; transform: translateZ(44px);
+  font-size: calc(var(--h) * 0.03); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
   animation: rise 0.8s var(--ease) 0.5s both;
 }
-.splash__name small { font-size: 0.62rem; letter-spacing: 0.14em; color: var(--muted); }
 
 .splash-done .splash { animation: splash-lift 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.15s forwards; pointer-events: none; }
 .splash-done .splash__inner { animation: splash-zoom 0.6s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
@@ -572,7 +574,7 @@ code { font-size: 0.88em; background: var(--surface-2); padding: 0.1em 0.35em; b
 .has-splash:not(.splash-done) .hero h1 .word > span { animation-play-state: paused; }
 @keyframes splash-in { from { opacity: 0; transform: translateY(50px) rotateX(30deg); } }
 @keyframes splash-flip { from { opacity: 0; transform: rotateX(-100deg); } }
-@keyframes splash-shine { to { left: 130%; } }
+@keyframes splash-shine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
 @keyframes splash-dot { 15% { opacity: 0.6; } 85% { opacity: 0.25; } to { opacity: 0; transform: translateY(-105vh); } }
 @keyframes splash-zoom { to { opacity: 0; transform: translateZ(360px) rotateX(-10deg); } }
 @keyframes splash-lift { to { transform: translateY(-100%); visibility: hidden; } }

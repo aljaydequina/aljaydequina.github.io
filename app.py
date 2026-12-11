@@ -19,6 +19,16 @@ GH_USER = content.GITHUB["username"]
 GH_URL = None if GH_USER.startswith("[") else f"https://github.com/{GH_USER}"
 
 
+@app.url_defaults
+def bust_cache(endpoint, values):
+    """Add ?v=<file time> to CSS and JS links, so browsers load the new file after each deploy
+    instead of a cached old one (GitHub Pages lets browsers keep files for 10 minutes)."""
+    name = values.get("filename", "") if endpoint == "static" else ""
+    path = os.path.join(app.static_folder, name)
+    if name.endswith((".css", ".js")) and os.path.isfile(path):
+        values["v"] = int(os.path.getmtime(path))
+
+
 def file_url(name):
     """URL for a file in static/files/, or None if it isn't set or isn't there yet."""
     name = (name or "").removeprefix("/static/files/")   # Pages CMS saves the full public path

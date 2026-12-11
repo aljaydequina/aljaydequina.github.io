@@ -307,7 +307,7 @@ content:
       - name: splash
         label: Play the intro on the homepage
         type: boolean
-        description: "A 3D card with your initials (Profile, Initials), name and role that tilts toward the mouse while its ring fills as the page loads, then the screen lifts away. Plays every time the homepage is opened or refreshed, but not when coming from another page of the site. Any click, key or scroll skips it."
+        description: "A 3D card with your initials (Profile, Initials) and name that tilts toward the mouse while its ring fills as the page loads, then the screen lifts away. Plays every time the homepage is opened or refreshed, but not when coming from another page of the site. Any click, key or scroll skips it."
       - name: github
         label: GitHub
         type: object
