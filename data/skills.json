@@ -1,0 +1,53 @@
+[
+  {
+    "group": "Languages",
+    "items": [
+      "Python",
+      "HTML & CSS",
+      "Dart",
+      "Kotlin"
+    ]
+  },
+  {
+    "group": "Frameworks",
+    "items": [
+      "Django",
+      "Django REST Framework",
+      "Flutter"
+    ]
+  },
+  {
+    "group": "Tools",
+    "items": [
+      "Linux"
+    ]
+  },
+  {
+    "group": "Currently learning",
+    "items": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "Java"
+    ]
+  },
+  {
+    "group": "Creative & Office",
+    "items": [
+      "Video editing",
+      "Photo editing",
+      "PowerPoint"
+    ]
+  },
+  {
+    "group": "Soft skills",
+    "items": [
+      "Teamwork",
+      "Communication",
+      "Problem solving"
+    ]
+  }
+]

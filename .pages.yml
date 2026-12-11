@@ -1,0 +1,299 @@
+# Admin for this site: Pages CMS (https://app.pagescms.org), sign in with GitHub.
+# Each Save is a commit to main, and .github/workflows/pages.yml redeploys the site.
+# The content itself is in data/*.json; content.py loads it.
+
+media:
+  input: static/files
+  output: /static/files
+
+settings:
+  content:
+    merge: true   # keep any key in the JSON that these forms don't list
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: data/profile.json
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+      - name: short_name
+        label: Short name
+        type: string
+        description: "Shown in the menu bar."
+      - name: initials
+        type: string
+        description: "Shown instead of the photo when there is none."
+      - name: role
+        type: string
+      - name: location
+        type: string
+      - name: status
+        type: string
+        description: "Badge above your name. Leave empty to hide it."
+      - name: tagline
+        type: string
+        description: "One line under your name. Leave empty to hide it."
+      - name: photo
+        type: image
+      - name: about
+        label: About me
+        type: text
+        list: true
+        description: "One paragraph per item."
+
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+        description: "Web address of the project page, /projects/your-slug/. Use lowercase letters, numbers and dashes only."
+      - name: year
+        type: string
+      - name: role
+        label: Your role
+        type: string
+        description: "Leave empty to hide it."
+      - name: summary
+        type: text
+      - name: tags
+        type: string
+        list: true
+      - name: image
+        label: Cover image
+        type: image
+      - name: gallery
+        label: More screenshots
+        type: image
+        options:
+          multiple: true
+      - name: overview
+        type: text
+        list: true
+        description: "One paragraph per item."
+      - name: highlights
+        type: string
+        list: true
+      - name: links
+        type: object
+        list: true
+        description: "For example Source code or Live demo."
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+      - name: resume_title
+        label: Title on the ATS resume
+        type: string
+      - name: resume_bullets
+        label: Bullets on the ATS resume
+        type: text
+        list: true
+
+  - name: skills
+    label: Skills
+    type: file
+    path: data/skills.json
+    list: true
+    fields:
+      - name: group
+        type: string
+        required: true
+        description: "For example Languages, Frameworks, Currently learning."
+      - name: items
+        label: Skills
+        type: string
+        list: true
+
+  - name: background
+    label: Education & experience
+    type: file
+    path: data/background.json
+    fields:
+      - name: education
+        type: object
+        list: true
+        fields:
+          - name: when
+            type: string
+            description: "For example 2023 – Present."
+          - name: title
+            type: string
+            required: true
+          - name: where
+            type: string
+          - name: note
+            type: string
+      - name: experience
+        type: object
+        list: true
+        description: "Leave empty to hide this part."
+        fields:
+          - name: when
+            type: string
+          - name: title
+            type: string
+            required: true
+          - name: where
+            type: string
+          - name: note
+            type: string
+
+  - name: achievements
+    label: Achievements
+    type: file
+    path: data/achievements.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: group
+        type: string
+        required: true
+        description: "Groups show in the order they first appear in this list."
+      - name: kind
+        type: string
+        description: "For example Course, Specialization, Guided project."
+      - name: by
+        label: Given by
+        type: string
+      - name: date
+        type: string
+        description: "Write it like May 2026, so the CV can sort it."
+      - name: verify
+        label: Verification link
+        type: string
+      - name: includes
+        label: Courses included
+        type: string
+        list: true
+        description: "Only for a specialization."
+      - name: note
+        type: text
+      - name: image
+        label: Certificate image
+        type: image
+
+  - name: requirements
+    label: Requirements
+    type: file
+    path: data/requirements.json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: type
+        type: string
+        description: "Short label next to the title, for example PDF, Certificate, Letter."
+      - name: date
+        type: string
+      - name: note
+        type: text
+      - name: file
+        type: file
+
+  - name: contact
+    label: Contact
+    type: file
+    path: data/contact.json
+    fields:
+      - name: email
+        type: string
+      - name: links
+        label: Social links
+        type: object
+        list: true
+        description: "The GitHub link is added automatically from Site settings."
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+  - name: cv
+    label: Resume & CV
+    type: file
+    path: data/cv.json
+    fields:
+      - name: on_website
+        label: Put the Resume & CV page on the website
+        type: boolean
+        description: "Off: the page only opens on your computer, at http://127.0.0.1:5000/resume/"
+      - name: show
+        label: Show the CV on that page
+        type: boolean
+      - name: objective
+        type: text
+      - name: references
+        type: string
+      - name: leave_out_certificates
+        label: Certificates to leave off the CV
+        type: string
+        list: true
+        description: "Exact titles from Achievements. They stay on the Achievements page."
+      - name: files
+        label: Extra resume files
+        type: object
+        list: true
+        description: "Each one gets a preview and a download button under the CV."
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: file
+            type: file
+            required: true
+          - name: updated
+            type: string
+            description: "For example November 2026."
+
+  - name: site
+    label: Site settings
+    type: file
+    path: data/site.json
+    fields:
+      - name: projects_title
+        label: Projects section title
+        type: string
+        required: true
+      - name: achievements_note
+        label: Note on the Achievements page
+        type: text
+      - name: show_empty_pages
+        label: Show empty pages in the menu
+        type: boolean
+        description: "On: Requirements and Achievements stay in the menu even with nothing in them."
+      - name: github
+        label: GitHub
+        type: object
+        fields:
+          - name: username
+            type: string
+            required: true
+          - name: pinned
+            label: Repos to show first
+            type: string
+            list: true
+          - name: limit
+            label: Number of repo cards
+            type: number
+            description: "0 shows none, since your projects are already listed."

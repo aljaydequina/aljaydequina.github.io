@@ -1,0 +1,14 @@
+{
+  "name": "Allan Jay T. Dequina",
+  "short_name": "Allan Jay Dequina",
+  "initials": "AJ",
+  "role": "4th Year BSIT Student",
+  "location": "Pagbilao, Quezon",
+  "tagline": "",
+  "about": [
+    "I'm a fourth-year BS Information Technology student from Pagbilao, Quezon. This portfolio brings my projects, skills, and background together in one place.",
+    "I'm currently looking for a web development OJT / internship where I can apply what I've learned and keep growing through hands-on work."
+  ],
+  "photo": "/static/files/photo.jpg",
+  "status": "Looking for a Web Development OJT"
+}

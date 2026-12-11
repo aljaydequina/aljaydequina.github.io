@@ -1,0 +1,95 @@
+[
+  {
+    "group": "Web Development",
+    "kind": "Specialization",
+    "title": "MERN Stack Front To Back: Full Stack React, Redux & Node.js",
+    "by": "Packt",
+    "date": "May 2026",
+    "verify": "https://coursera.org/verify/specialization/02B5Z9UPFB6N",
+    "includes": [
+      "Backend Development and API Creation",
+      "Frontend Development with React",
+      "Advanced Frontend Development and Deployment"
+    ]
+  },
+  {
+    "group": "Web Development",
+    "kind": "Course",
+    "title": "Django Web Framework",
+    "by": "Meta",
+    "date": "Apr 2026",
+    "verify": "https://coursera.org/verify/LPKL2DVYAVOO"
+  },
+  {
+    "group": "Web Development",
+    "kind": "Course",
+    "title": "Introduction to Front-End Development",
+    "by": "Meta",
+    "date": "Nov 2025",
+    "verify": "https://coursera.org/verify/6BCAZESX7C8N"
+  },
+  {
+    "group": "Mobile Development",
+    "kind": "Course",
+    "title": "Flutter and Dart: Developing iOS, Android, and Mobile Apps",
+    "by": "IBM",
+    "date": "May 2025",
+    "verify": "https://coursera.org/verify/HMCHF3F38OJL"
+  },
+  {
+    "group": "Databases, Linux & Networking",
+    "kind": "Course",
+    "title": "Tools of the Trade: Linux and SQL",
+    "by": "Google",
+    "date": "Apr 2026",
+    "verify": "https://coursera.org/verify/T3TJ3JOKAH8M"
+  },
+  {
+    "group": "Databases, Linux & Networking",
+    "kind": "Course",
+    "title": "Database Structures and Management with MySQL",
+    "by": "Meta",
+    "date": "Nov 2025",
+    "verify": "https://coursera.org/verify/0BPPIJW1XB60"
+  },
+  {
+    "group": "Databases, Linux & Networking",
+    "kind": "Course",
+    "title": "Hands-on Introduction to Linux Commands and Shell Scripting",
+    "by": "IBM",
+    "date": "Nov 2025",
+    "verify": "https://coursera.org/verify/3SP3PS0WY7I4"
+  },
+  {
+    "group": "Databases, Linux & Networking",
+    "kind": "Course",
+    "title": "Basics of Cisco Networking",
+    "by": "LearnQuest",
+    "date": "Mar 2025",
+    "verify": "https://coursera.org/verify/52LBTRH3MT28"
+  },
+  {
+    "group": "Programming",
+    "kind": "Course",
+    "title": "Introduction to Object-Oriented Programming with Java",
+    "by": "LearnQuest",
+    "date": "Nov 2025",
+    "verify": "https://coursera.org/verify/NBGQGDZ25VJQ"
+  },
+  {
+    "group": "Productivity & AI",
+    "kind": "Guided project",
+    "title": "Improve your productivity and performance with Canva",
+    "by": "Coursera",
+    "date": "May 2025",
+    "verify": "https://coursera.org/verify/YDAMYPSYDI1N"
+  },
+  {
+    "group": "Productivity & AI",
+    "kind": "Course",
+    "title": "Generative AI for Students: Ethics & Academic Integrity",
+    "by": "University of Glasgow",
+    "date": "Mar 2025",
+    "verify": "https://coursera.org/verify/XR34JBHC7JFL"
+  }
+]

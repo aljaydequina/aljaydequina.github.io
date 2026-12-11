@@ -21,6 +21,7 @@ GH_URL = None if GH_USER.startswith("[") else f"https://github.com/{GH_USER}"
 
 def file_url(name):
     """URL for a file in static/files/, or None if it isn't set or isn't there yet."""
+    name = (name or "").removeprefix("/static/files/")   # Pages CMS saves the full public path
     if name and os.path.isfile(os.path.join(FILES_DIR, name)):
         return url_for("static", filename="files/" + name)
     return None

@@ -2,7 +2,7 @@
 
 ## Run it
 
-**Option A — Flask (live; edits to `content.py` show on refresh):**
+**Option A — Flask (live; edits to `data/*.json` show after restarting it):**
 
 ```bash
 .venv\Scripts\python.exe app.py
@@ -18,7 +18,7 @@ click **Go Live**:
 .venv\Scripts\python.exe build.py
 ```
 
-Run `build.py` again after each change to `content.py`, then refresh.
+Run `build.py` again after each change in `data/`, then refresh.
 
 On a new computer, set it up first:
 
@@ -29,28 +29,34 @@ python -m venv .venv
 
 ## Put your info in
 
-Everything is in **`content.py`**. Replace anything in `[square brackets]`.
+The content is in the JSON files in **`data/`** (`content.py` only loads them).
 
-| What | Where in `content.py` |
+**Admin (Pages CMS):** go to https://app.pagescms.org, sign in with GitHub, and open this
+repo. Only accounts that can write to the repo can edit. Each form matches a file:
+
+| Form in Pages CMS | File |
 |---|---|
-| Name, bio, photo | `PROFILE` |
-| Skills (grouped) | `SKILLS` |
-| Education and experience (home page) | `BACKGROUND` |
-| Resume & CV page — `/resume/` (off the website while `CV["on_website"]` is `False`) | `CV`, `RESUME_FILES` |
-| Requirements page — `/requirements/` | `REQUIREMENTS` |
-| Achievements page — `/achievements/` | `ACHIEVEMENTS` |
-| Projects (each gets its own page) | `PROJECTS` |
-| GitHub (profile loads automatically) | `GITHUB["username"]` |
-| Email and social links | `CONTACT` |
+| Profile (name, bio, photo) | `data/profile.json` |
+| Projects (each gets its own page) | `data/projects.json` |
+| Skills (grouped) | `data/skills.json` |
+| Education & experience (home page) | `data/background.json` |
+| Achievements page — `/achievements/` | `data/achievements.json` |
+| Requirements page — `/requirements/` | `data/requirements.json` |
+| Contact (email and social links) | `data/contact.json` |
+| Resume & CV page — `/resume/` (off the website while *Put the Resume & CV page on the website* is off) | `data/cv.json` |
+| Site settings (GitHub username, empty pages) | `data/site.json` |
 
-While `SHOW_EMPTY_PAGES = True`, the Resume & CV, Requirements, and Achievements pages
-appear in the menu even when empty, showing "will be posted here soon". Set it to `False`
-before going online to hide any page that still has nothing in it.
+**Save** commits the change to `main`, and the site redeploys in about a minute.
+After editing online, run `git pull` before changing files on your computer.
+The forms are set up in `.pages.yml`; a new field in the JSON needs a line there too.
+
+While *Show empty pages in the menu* is on, the Requirements and Achievements pages
+appear in the menu even when empty, showing "will be posted here soon". Turn it off
+to hide any page that still has nothing in it.
 
 Files (resume PDF, certificates, photo, screenshots) go in **`static/files/`**.
-Write only the file name in `content.py`, e.g. `"file": "resume.pdf"`.
-Everything in that folder is public once the site is online, so remove ID numbers,
-addresses, and signatures first.
+Pages CMS uploads them there for you. Everything in that folder is public once the site
+is online, so remove ID numbers, addresses, and signatures first.
 
 ## Put it online for free (GitHub Pages)
 
