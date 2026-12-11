@@ -101,6 +101,27 @@
       });
     }
 
+    // Profile photo tilts toward the cursor; the photo shifts the other way and a light follows.
+    var avatar = document.querySelector(".hero .avatar");
+    var photo = avatar && avatar.querySelector(".avatar__photo");
+    if (photo) {
+      avatar.addEventListener("pointermove", function (e) {
+        var r = photo.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        photo.style.setProperty("--tilt-x", (y * -26).toFixed(1) + "deg");
+        photo.style.setProperty("--tilt-y", (x * 26).toFixed(1) + "deg");
+        photo.style.setProperty("--shift-x", (x * -10).toFixed(1) + "px");
+        photo.style.setProperty("--shift-y", (y * -10).toFixed(1) + "px");
+        photo.style.setProperty("--light-x", Math.round(x * 100 + 50) + "%");
+        photo.style.setProperty("--light-y", Math.round(y * 100 + 50) + "%");
+        avatar.classList.add("is-tilting");
+      });
+      avatar.addEventListener("pointerleave", function () {
+        avatar.classList.remove("is-tilting");
+        ["--tilt-x", "--tilt-y", "--shift-x", "--shift-y"].forEach(function (p) { photo.style.removeProperty(p); });
+      });
+    }
+
     // Spotlight that follows the cursor on project cards.
     document.querySelectorAll(".card").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
