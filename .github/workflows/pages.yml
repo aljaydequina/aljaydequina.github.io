@@ -4,7 +4,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:   # "Run workflow" button, e.g. to refresh GitHub data
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours, so new public repos and languages show up by themselves
+  workflow_dispatch:   # "Run workflow" button, e.g. to refresh GitHub data right away
 
 permissions:
   contents: read
@@ -28,6 +30,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # shared runner IPs often hit the 60/hour anonymous limit
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

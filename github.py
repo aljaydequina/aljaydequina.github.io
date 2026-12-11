@@ -1,10 +1,12 @@
-"""Fetches public profile and repo data from the GitHub REST API (no token needed).
+"""Fetches public profile and repo data from the GitHub REST API (a token is optional).
 
 Results are cached for an hour so the site stays under GitHub's limit of
-60 unauthenticated requests per hour. If GitHub can't be reached, the
-section falls back to just showing a link to the profile.
+60 unauthenticated requests per hour. If the GITHUB_TOKEN environment variable is
+set (GitHub Actions sets it), requests use it and get a higher limit.
+If GitHub can't be reached, the section falls back to just showing a link to the profile.
 """
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -24,10 +26,10 @@ FALLBACK_COLORS = ["#8aa69a", "#a3a0c4", "#c9a98a", "#8fa8bf", "#c49aa4"]
 
 
 def _get(path):
-    req = urllib.request.Request(
-        API + path,
-        headers={"Accept": "application/vnd.github+json", "User-Agent": "portfolio-site"},
-    )
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "portfolio-site"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(API + path, headers=headers)
     with urllib.request.urlopen(req, timeout=6) as resp:
         return json.load(resp)
 
